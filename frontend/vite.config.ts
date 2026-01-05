@@ -9,6 +9,12 @@ export default defineConfig(({ mode }) => ({
     port: 3001, // Frontend runs on 3001
     middlewareMode: false,
     allowedHosts: [".ngrok-free.app", ".lhr.life", "ceigall.roadvision.ai"],
+    
+    // NEW ADDITION: Allow importing files from outside the src/frontend folder
+    fs: {
+      allow: [".."], 
+    },
+
     proxy: {
       "/api": {
         // CHANGE 1: Point to Port 8000 (Where Python is)
